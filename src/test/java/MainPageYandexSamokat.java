@@ -1,11 +1,10 @@
-import io.github.bonigarcia.wdm.WebDriverManager;
-import org.junit.After;
+import driver.DriverFactory;
 import org.junit.Before;
+import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
 import pageObjects.MainPage;
 
 import java.util.ArrayList;
@@ -16,7 +15,7 @@ import static org.junit.Assert.assertTrue;
 
 @RunWith(Parameterized.class)
 public class MainPageYandexSamokat {
-    // Массив ожидаемых ответов
+
     private static final String[] RIGHT_ANSWER = {
             "Сутки — 400 рублей. Оплата курьеру — наличными или картой.",
             "Пока что у нас так: один заказ — один самокат. Если хотите покататься с друзьями, можете просто сделать несколько заказов — один за другим.",
@@ -27,13 +26,15 @@ public class MainPageYandexSamokat {
             "Да, пока самокат не привезли. Штрафа не будет, объяснительной записки тоже не попросим. Все же свои.",
             "Да, обязательно. Всем самокатов! И Москве, и Московской области."
     };
-    // Параметр – индекс вопроса
+
     @Parameterized.Parameter
     public int questionIndex;
+
+    @Rule
+    public DriverFactory driverFactory = new DriverFactory();
     private WebDriver driver;
     private MainPage mainPage;
 
-    // Данные для параметризации: индексы от 0 до RIGHT_ANSWER.length-1
     @Parameterized.Parameters
     public static Collection<Object[]> data() {
         Collection<Object[]> data = new ArrayList<>();
@@ -45,11 +46,7 @@ public class MainPageYandexSamokat {
 
     @Before
     public void setUp() {
-        // Настройка драйвера с помощью WebDriverManager
-        WebDriverManager.chromedriver().setup();
-        driver = new ChromeDriver();
-        driver.manage().window().maximize();
-        driver.get("https://qa-scooter.praktikum-services.ru/");
+        driver = driverFactory.getDriver();
         mainPage = new MainPage(driver);
     }
 
@@ -59,11 +56,5 @@ public class MainPageYandexSamokat {
         assertTrue(mainPage.showToAnswer(questionIndex));
         assertEquals(RIGHT_ANSWER[questionIndex], mainPage.getAnswer(questionIndex));
     }
-
-    @After
-    public void teardown() {
-        if (driver != null) {
-            driver.quit();
-        }
-    }
 }
+

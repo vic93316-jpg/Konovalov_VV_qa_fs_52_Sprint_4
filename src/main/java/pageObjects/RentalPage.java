@@ -2,7 +2,10 @@ package pageObjects;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class RentalPage {
     private final By dateFiled = By.cssSelector("input[placeholder='* Когда привезти самокат']");
@@ -12,6 +15,10 @@ public class RentalPage {
     private final By comentFiled = By.cssSelector("input[placeholder='Комментарий для курьера']");
 
     private final WebDriver driver;
+    private final By yesButton = By.xpath("//div[5]/div[2]/button[2]");
+    private final By orderButton = By.xpath("//div[2]/div[3]/button[2]");
+    private final By dropdownArrow = By.cssSelector(".Dropdown-arrow");
+    private final By orderPlaced = By.xpath("//*[text()='Заказ оформлен']");
 
     public RentalPage(WebDriver driver) {
         this.driver = driver;
@@ -31,26 +38,21 @@ public class RentalPage {
         driver.findElement(comentFiled).sendKeys(coment);
     }
 
-    public void dropdownArrow() {
-        WebElement element = driver.findElement(By.cssSelector(".Dropdown-arrow"));
-        element.click();
+    public void clickDropdownArrow() {
+        driver.findElement(dropdownArrow).click();
     }
 
-    public void orderButton() {
-        WebElement element = driver.findElement(By.cssSelector(".Button_Button__ra12g.Button_Middle__1CSJM:nth-child(2)"));
-        element.click();
+    public void clickOrderButton() {
+        driver.findElement(orderButton).click();
     }
 
-    public boolean question() {
-        WebElement element = driver.findElement(By.className("Order_ModalHeader__3FDaJ"));
-        return element.isDisplayed();
+    public void clickYesButton() {
+        driver.findElement(yesButton).click();
     }
 
-    public class OrderModal {
-        public void yesButton() {
-            WebElement element = driver.findElement(By.xpath("//div[5]/div[2]/button[2]"));
-            element.click();
-        }
+    public boolean showOrderPlaced() {
+        new WebDriverWait(driver, Duration.ofSeconds(15)).until(ExpectedConditions.visibilityOfElementLocated(orderPlaced));
+        return driver.findElement(orderPlaced).isDisplayed();
     }
 
 

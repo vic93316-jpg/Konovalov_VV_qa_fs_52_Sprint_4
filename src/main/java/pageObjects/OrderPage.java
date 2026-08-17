@@ -14,12 +14,9 @@ public class OrderPage {
     private final By adressFiled = By.cssSelector("input[placeholder='* Адрес: куда привезти заказ']");
     private final By metroFiled = By.cssSelector("input[placeholder='* Станция метро']");
     private final By phoneFiled = By.cssSelector("input[placeholder='* Телефон: на него позвонит курьер']");
-    // Поле формы про аренду
-//    private final By dateFiled = By.className("react-datepicker__input-container");
-//    private final By dropdownMenu =
-//    private final By colorCheckboxBlack = By.cssSelector("#black");
-//    private final By colorCheckboxGrey = By.cssSelector("#grey");
-//    private final By comentFiled = By.cssSelector("input[placeholder='Комментарий для курьера']");
+    private final By getButtonTop = By.cssSelector(".Button_Button__ra12g");
+    private final By getButtonDown = By.cssSelector(".Home_FinishButton__1_cWm");
+    private final By nextButton = By.cssSelector(".Button_Button__ra12g.Button_Middle__1CSJM");
 
     public OrderPage(WebDriver driver) {
         this.driver = driver;
@@ -34,24 +31,22 @@ public class OrderPage {
         driver.findElement(By.className("select-search__select")).click();
         driver.findElement(phoneFiled).sendKeys(phone);
     }
-    
+
 
     //локатор поика кнопки свверху
-    public void getButtonTop() {
-        WebElement element = driver.findElement(By.cssSelector(".Button_Button__ra12g"));
-        element.click();
+    public void clickGetButtonTop() {
+        driver.findElement(getButtonTop).click();
     }
 
     //локатор поиска кнопки снизу
-    public void getButtonDown() {
-        WebElement element = driver.findElement(By.cssSelector(".Home_FinishButton__1_cWm"));
+    public void clickGetButtonDown() {
+        WebElement element = driver.findElement(getButtonDown);
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
         element.click();
     }
 
-    public void nextButton() {
-        WebElement element = driver.findElement(By.cssSelector(".Button_Button__ra12g.Button_Middle__1CSJM"));
-        element.click();
+    public void clickNextButton() {
+        driver.findElement(nextButton).click();
     }
 
 

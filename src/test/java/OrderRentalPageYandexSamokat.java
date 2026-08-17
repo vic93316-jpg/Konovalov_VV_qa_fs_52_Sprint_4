@@ -64,21 +64,22 @@ public class OrderRentalPageYandexSamokat {
     @Test
     public void orderFlow() {
         if (buttonLocation.equals("getButtonTop")) {
-            orderPage.getButtonTop();
+            orderPage.clickGetButtonTop();
         } else {
-            orderPage.getButtonDown();
+            orderPage.clickGetButtonDown();
         }
 
         orderPage.fillFirsPart(name, surname, adress, metro, phone);
-        orderPage.nextButton();
+        orderPage.clickNextButton();
 
         rentalPage = new RentalPage(driver);
         rentalPage.fillSecondPart(date, period, color, commet);
-        rentalPage.dropdownArrow();
-        rentalPage.orderButton();
-        RentalPage.OrderModal modal = rentalPage.new OrderModal();
-        modal.yesButton();
-        rentalPage.question();
+        rentalPage.clickDropdownArrow();
+        rentalPage.clickOrderButton();
+        rentalPage.clickYesButton();
+        rentalPage.showOrderPlaced();
+
+
     }
 
     @After

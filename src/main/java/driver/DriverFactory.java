@@ -27,7 +27,7 @@ public class DriverFactory extends ExternalResource {
         WebDriverManager.firefoxdriver().setup();
         driver = new FirefoxDriver();
         driver.manage().window().maximize();
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15)); // неявное ожидание
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5)); // неявное ожидание
         driver.get("https://qa-scooter.praktikum-services.ru/");
         return driver;
     }
@@ -36,13 +36,13 @@ public class DriverFactory extends ExternalResource {
         WebDriverManager.chromedriver().setup();
         driver = new ChromeDriver();
         driver.manage().window().maximize();
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));// неявное ожидание
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));// неявное ожидание
         driver.get("https://qa-scooter.praktikum-services.ru/");
         return driver;
     }
 
     @Override
-    protected void before()  {
+    protected void before() {
         initDriver();
     }
 
