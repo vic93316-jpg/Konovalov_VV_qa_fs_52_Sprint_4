@@ -26,6 +26,7 @@ public class MainPage {
 
 
     // Метод прокрутки и клика по элементу
+
     public void clickToQuestion(int index) {
         WebElement element = this.driver.findElement(By.id("accordion__heading-" + index));
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);

@@ -6,7 +6,7 @@ import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
 import org.junit.runners.Parameterized.Parameter;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
 import pageObjects.MainPage;
 import pageObjects.OrderPage;
 import pageObjects.RentalPage;
@@ -53,7 +53,7 @@ public class OrderRentalPageYandexSamokat {
     @Before
     public void setUp() {
         WebDriverManager.chromedriver().setup();
-        driver = new FirefoxDriver();
+        driver = new ChromeDriver();
         driver.manage().window().maximize();
         driver.get("https://qa-scooter.praktikum-services.ru/");
         mainPage = new MainPage(driver);
@@ -78,8 +78,6 @@ public class OrderRentalPageYandexSamokat {
         rentalPage.clickOrderButton();
         rentalPage.clickYesButton();
         rentalPage.showOrderPlaced();
-
-
     }
 
     @After

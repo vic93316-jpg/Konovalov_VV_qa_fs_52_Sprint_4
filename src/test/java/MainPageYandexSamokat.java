@@ -15,7 +15,6 @@ import static org.junit.Assert.assertTrue;
 
 @RunWith(Parameterized.class)
 public class MainPageYandexSamokat {
-
     private static final String[] RIGHT_ANSWER = {
             "Сутки — 400 рублей. Оплата курьеру — наличными или картой.",
             "Пока что у нас так: один заказ — один самокат. Если хотите покататься с друзьями, можете просто сделать несколько заказов — один за другим.",
@@ -27,8 +26,10 @@ public class MainPageYandexSamokat {
             "Да, обязательно. Всем самокатов! И Москве, и Московской области."
     };
 
+
     @Parameterized.Parameter
     public int questionIndex;
+
 
     @Rule
     public DriverFactory driverFactory = new DriverFactory();

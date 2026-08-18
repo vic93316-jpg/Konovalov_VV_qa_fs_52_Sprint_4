@@ -23,6 +23,7 @@ public class DriverFactory extends ExternalResource {
             startChrome();
     }
 
+
     public WebDriver startFirefox() {
         WebDriverManager.firefoxdriver().setup();
         driver = new FirefoxDriver();

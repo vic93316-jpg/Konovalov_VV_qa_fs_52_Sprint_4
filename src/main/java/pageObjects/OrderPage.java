@@ -8,6 +8,8 @@ import org.openqa.selenium.WebElement;
 public class OrderPage {
 
     private final WebDriver driver;
+
+
     // Поле формы для кого самокат
     private final By nameFiled = By.cssSelector("input[placeholder='* Имя']");
     private final By surnameFiled = By.cssSelector("input[placeholder='* Фамилия']");
@@ -21,6 +23,7 @@ public class OrderPage {
     public OrderPage(WebDriver driver) {
         this.driver = driver;
     }
+
 
     // Метод заполнения первой части
     public void fillFirsPart(String name, String surname, String adress, String metro, String phone) {

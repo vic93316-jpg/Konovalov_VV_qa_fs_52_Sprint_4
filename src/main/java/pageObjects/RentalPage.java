@@ -15,14 +15,15 @@ public class RentalPage {
     private final By comentFiled = By.cssSelector("input[placeholder='Комментарий для курьера']");
 
     private final WebDriver driver;
-    private final By yesButton = By.xpath("//div[5]/div[2]/button[2]");
-    private final By orderButton = By.xpath("//div[2]/div[3]/button[2]");
+    private final By yesButton = By.xpath("//button[normalize-space()='Да']");
+    private final By orderButton = By.cssSelector(".Button_Button__ra12g.Button_Middle__1CSJM:nth-child(2)");
     private final By dropdownArrow = By.cssSelector(".Dropdown-arrow");
     private final By orderPlaced = By.xpath("//*[text()='Заказ оформлен']");
 
     public RentalPage(WebDriver driver) {
         this.driver = driver;
     }
+
 
     // Метод заполнения второй части
     public void fillSecondPart(String date, String period, String color, String coment) {
